@@ -1324,6 +1324,7 @@ class MoveshelfApi(object):
                                         projectPath
                                         uploadStatus
                                         hasCharts
+                                        customOptions
                                         additionalData {
                                             id
                                             dataType
@@ -1513,6 +1514,7 @@ class MoveshelfApi(object):
                                 projectPath
                                 uploadStatus
                                 hasCharts
+                                customOptions
                                 additionalData {
                                     id
                                     dataType
@@ -1573,6 +1575,7 @@ class MoveshelfApi(object):
                                     projectPath
                                     uploadStatus
                                     hasCharts
+                                    customOptions
                                     additionalData {
                                         id
                                         dataType
@@ -1974,6 +1977,7 @@ class MoveshelfApi(object):
                                     projectPath
                                     uploadStatus
                                     hasCharts
+                                    customOptions
                                     additionalData {
                                         id
                                         dataType
@@ -2088,6 +2092,7 @@ class MoveshelfApi(object):
                                 projectPath
                                 uploadStatus
                                 hasCharts
+                                customOptions
                             }
                         }
                     }
@@ -2190,6 +2195,7 @@ class MoveshelfApi(object):
                             uploadStatus
                             hasCharts
                             hasVideo
+                            customOptions
                             additionalData {
                                 id
                                 dataType
@@ -2234,6 +2240,7 @@ class MoveshelfApi(object):
                             uploadStatus
                             hasCharts
                             hasVideo
+                            customOptions
                         }
                         patient {
                             id
