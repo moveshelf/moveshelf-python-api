@@ -1041,6 +1041,12 @@ class MoveshelfApi(object):
                     ):
                         if key in imported_metadata:
                             merged_metadata[key] = imported_metadata[key]
+                    else:
+                        # Iterate through nested dictionary, and update empty values
+                        for sub_key, sub_value in value.items():
+                            if sub_value in ["", []]:
+                                if key in imported_metadata and sub_key in imported_metadata[key]:
+                                    merged_metadata[key][sub_key] = imported_metadata[key][sub_key]
 
                 # Case 3: List of dicts
                 elif isinstance(value, list):
@@ -1334,6 +1340,7 @@ class MoveshelfApi(object):
                                         projectPath
                                         uploadStatus
                                         hasCharts
+                                        customOptions
                                         additionalData {
                                             id
                                             dataType
@@ -1523,6 +1530,7 @@ class MoveshelfApi(object):
                                 projectPath
                                 uploadStatus
                                 hasCharts
+                                customOptions
                                 additionalData {
                                     id
                                     dataType
@@ -1583,6 +1591,7 @@ class MoveshelfApi(object):
                                     projectPath
                                     uploadStatus
                                     hasCharts
+                                    customOptions
                                     additionalData {
                                         id
                                         dataType
@@ -1984,6 +1993,7 @@ class MoveshelfApi(object):
                                     projectPath
                                     uploadStatus
                                     hasCharts
+                                    customOptions
                                     additionalData {
                                         id
                                         dataType
@@ -2098,6 +2108,7 @@ class MoveshelfApi(object):
                                 projectPath
                                 uploadStatus
                                 hasCharts
+                                customOptions
                             }
                         }
                     }
@@ -2200,6 +2211,7 @@ class MoveshelfApi(object):
                             uploadStatus
                             hasCharts
                             hasVideo
+                            customOptions
                             additionalData {
                                 id
                                 dataType
@@ -2244,6 +2256,7 @@ class MoveshelfApi(object):
                             uploadStatus
                             hasCharts
                             hasVideo
+                            customOptions
                         }
                         patient {
                             id
