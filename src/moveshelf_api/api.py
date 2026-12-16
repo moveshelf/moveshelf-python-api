@@ -491,7 +491,8 @@ class MoveshelfApi(object):
                             subjectId: $subjectId
                         )
                         {
-                        validationErrors
+                        validationErrors,
+                        validationWarnings
                         }
                         }
                 ''',
@@ -505,6 +506,9 @@ class MoveshelfApi(object):
                 print("The following errors with subject metadata were found:")
                 for validation_error in subject_metadata_validation["metadataValidator"]["validationErrors"]:
                     print(validation_error)
+
+            for validation_warning in subject_metadata_validation["metadataValidator"]["validationWarnings"]:
+                logger.warning("Unrecognised entry in subject metadata: %s", validation_warning)
 
             # Now we validate intervention metadata
             intervention_metadata_validation = self._dispatch_graphql(
@@ -522,7 +526,8 @@ class MoveshelfApi(object):
                             subjectId: $subjectId
                         )
                         {
-                        validationErrors
+                        validationErrors,
+                        validationWarnings
                         }
                         }
                 ''',
@@ -536,6 +541,9 @@ class MoveshelfApi(object):
                 print("The following errors with intervention metadata were found:")
                 for validation_error in intervention_metadata_validation["metadataValidator"]["validationErrors"]:
                     print(validation_error)
+
+            for validation_warning in intervention_metadata_validation["metadataValidator"]["validationWarnings"]:
+                logger.warning("Unrecognised entry in intervention metadata: %s", validation_warning)
 
             if has_subject_metadata_errors or has_intervention_errors:
                 return subject_metadata_validation["metadataValidator"]["validationErrors"].extend(intervention_metadata_validation["metadataValidator"]["validationErrors"])
@@ -717,7 +725,8 @@ class MoveshelfApi(object):
                                 subjectId: $subjectId
                             )
                             {
-                            validationErrors
+                            validationErrors,
+                            validationWarnings
                             }
                             }
                     ''',
@@ -725,6 +734,9 @@ class MoveshelfApi(object):
                     whichTabToValidate="sessionMetadata",
                     sessionId=session_id
                 )
+
+                for validation_warning in data["metadataValidator"]["validationWarnings"]:
+                    logger.warning("Unrecognised entry in session metadata: %s", validation_warning)
 
                 if len(data["metadataValidator"]["validationErrors"]) > 0:
                     print("The following errors with session metadata were found:")
@@ -748,7 +760,8 @@ class MoveshelfApi(object):
                                 subjectId: $subjectId
                             )
                             {
-                            validationErrors
+                            validationErrors,
+                            validationWarnings
                             }
                             }
                     ''',
@@ -756,6 +769,9 @@ class MoveshelfApi(object):
                     whichTabToValidate="conditionMetadata",
                     sessionId=session_id
                 )
+
+                for validation_warning in data["metadataValidator"]["validationWarnings"]:
+                    logger.warning("Unrecognised entry in condition metadata: %s", validation_warning)
 
                 if len(data["metadataValidator"]["validationErrors"]) > 0:
                     print("The following errors with condition metadata were found:")
